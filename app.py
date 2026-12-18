@@ -9,10 +9,14 @@ from pathlib import Path
 def harvest_totals(path):
     """Return grams per crop. Input columns: crop, grams."""
     totals = {}
-    with Path(path).open(newline="", encoding="utf-8") as source:
+    with Path(path).open(newline="", encoding="utf-8-sig") as source:
         reader = csv.DictReader(source)
-        if not {"crop", "grams"}.issubset(reader.fieldnames or []):
+        fieldnames = reader.fieldnames or []
+        if not {"crop", "grams"}.issubset(fieldnames):
             raise ValueError("CSV requires crop and grams columns")
+        for column in ("crop", "grams"):
+            if fieldnames.count(column) > 1:
+                raise ValueError(f"CSV has duplicate {column} columns")
         for row in reader:
             crop = (row.get("crop") or "").strip()
             if not crop:

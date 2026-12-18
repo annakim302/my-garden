@@ -21,7 +21,8 @@ python app.py harvest.csv
 
 Prints JSON totals in grams, sorted by crop name. The example gives basil: 15 and tomato: 200.
 
-- Required columns: `crop`, `grams`; extra columns are ignored.
+- UTF-8 files with or without a leading byte order mark (BOM) are supported.
+- Required columns: `crop`, `grams`; each must appear exactly once. Extra columns are ignored.
 - Crop names are trimmed and case-sensitive.
 - Weights must be nonnegative whole grams.
 - Invalid rows stop processing with an error; no partial totals are printed.
